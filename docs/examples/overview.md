@@ -94,4 +94,4 @@ Advanced filters (`workMode`, salary, dates, …) are fully supported by the SDK
 
 Never commit `.env` / `.env.local`.
 
-Source: [github.com/getjobbox/sdk/tree/main/examples](https://github.com/getjobbox/sdk/tree/main/examples)
+Source: [github.com/getjobbox/jobbox-sdk/tree/main/examples](https://github.com/getjobbox/jobbox-sdk/tree/main/examples)

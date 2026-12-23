@@ -40,4 +40,4 @@ See the [examples overview](examples/overview.md) for ports and quick starts.
 
 ## Canonical contract
 
-Cross-language rules (HTTP surface, client shape, retries, packaging) live in [`STANDARD.md`](https://github.com/getjobbox/sdk/blob/main/STANDARD.md) in the repository.
+Cross-language rules (HTTP surface, client shape, retries, packaging) live in [`STANDARD.md`](https://github.com/getjobbox/jobbox-sdk/blob/main/STANDARD.md) in the repository.

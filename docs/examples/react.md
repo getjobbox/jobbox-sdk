@@ -60,4 +60,4 @@ Python API on **5177**, Vite UI on **5176**.
 npm test
 ```
 
-Repo path: [`examples/react`](https://github.com/getjobbox/sdk/tree/main/examples/react)
+Repo path: [`examples/react`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/react)

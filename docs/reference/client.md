@@ -102,4 +102,4 @@ Future HTTP modules become new resources (`applications`, …), not flat methods
 | Wire naming | snake_case |
 | User-Agent | `JobBox{Lang}SDK/<semver>` |
 
-See [STANDARD.md](https://github.com/getjobbox/sdk/blob/main/STANDARD.md) for the full cross-language contract.
+See [STANDARD.md](https://github.com/getjobbox/jobbox-sdk/blob/main/STANDARD.md) for the full cross-language contract.
