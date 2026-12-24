@@ -54,7 +54,7 @@ Includes search, category filters, pagination, and a job detail modal with **App
 ## Stack
 
 - [CodeIgniter 4](https://codeigniter.com/)
-- [`getjobbox/sdk`](https://github.com/getjobbox/sdk/tree/main/php)
+- [`getjobbox/sdk`](https://github.com/getjobbox/jobbox-sdk/tree/main/php)
 - JobFinder CSS + `public/js/jobs.js` (same surface as the SPA examples)
 
-Repo path: [`examples/codeigniter`](https://github.com/getjobbox/sdk/tree/main/examples/codeigniter)
+Repo path: [`examples/codeigniter`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/codeigniter)

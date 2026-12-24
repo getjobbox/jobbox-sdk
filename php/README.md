@@ -18,7 +18,7 @@ Distributed via **GitHub Releases** (zip asset). In your app `composer.json`:
         "name": "getjobbox/sdk",
         "version": "0.1.0",
         "dist": {
-          "url": "https://github.com/getjobbox/sdk/releases/download/php-v0.1.0/getjobbox-sdk-php-0.1.0.zip",
+          "url": "https://github.com/getjobbox/jobbox-sdk/releases/download/php-v0.1.0/getjobbox-sdk-php-0.1.0.zip",
           "type": "zip"
         },
         "autoload": {

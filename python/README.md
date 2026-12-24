@@ -10,7 +10,7 @@ Official JobBox Python SDK.
 Distributed via **GitHub Releases** (wheel / sdist). Example for `0.1.0`:
 
 ```bash
-pip install "https://github.com/getjobbox/sdk/releases/download/python-v0.1.0/getjobbox-0.1.0-py3-none-any.whl"
+pip install "https://github.com/getjobbox/jobbox-sdk/releases/download/python-v0.1.0/getjobbox-0.1.0-py3-none-any.whl"
 ```
 
 From this repo (editable / local):

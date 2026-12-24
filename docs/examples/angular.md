@@ -55,4 +55,4 @@ npm run preview
 npm test
 ```
 
-Repo path: [`examples/angular`](https://github.com/getjobbox/sdk/tree/main/examples/angular)
+Repo path: [`examples/angular`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/angular)

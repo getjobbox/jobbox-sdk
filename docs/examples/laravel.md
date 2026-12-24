@@ -54,7 +54,7 @@ Includes search, category filters, pagination, and a job detail modal with **App
 ## Stack
 
 - [Laravel](https://laravel.com/) 13
-- [`getjobbox/sdk`](https://github.com/getjobbox/sdk/tree/main/php)
+- [`getjobbox/sdk`](https://github.com/getjobbox/jobbox-sdk/tree/main/php)
 - Blade layouts + the same JobFinder JS/CSS as CodeIgniter
 
 ## Notes
@@ -62,4 +62,4 @@ Includes search, category filters, pagination, and a job detail modal with **App
 - Default port **8081** (CodeIgniter uses **8080**).
 - No database is required for the job board (`.env.example` uses `file` sessions / `sync` queue).
 
-Repo path: [`examples/laravel`](https://github.com/getjobbox/sdk/tree/main/examples/laravel)
+Repo path: [`examples/laravel`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/laravel)

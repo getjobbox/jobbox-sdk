@@ -69,4 +69,4 @@ Includes search, category filters, pagination, cached list/detail state, and a j
 npm test
 ```
 
-Repo path: [`examples/vue`](https://github.com/getjobbox/sdk/tree/main/examples/vue)
+Repo path: [`examples/vue`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/vue)

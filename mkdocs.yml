@@ -1,8 +1,8 @@
 site_name: JobBox SDK
 site_description: Official partner SDKs for the JobBox Integration API (Node, Python, PHP)
 site_url: https://getjobbox.github.io/sdk/
-repo_url: https://github.com/getjobbox/sdk
-repo_name: getjobbox/sdk
+repo_url: https://github.com/getjobbox/jobbox-sdk
+repo_name: getjobbox/jobbox-sdk
 edit_uri: edit/main/docs/
 
 docs_dir: docs
@@ -99,4 +99,4 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/getjobbox/sdk
+      link: https://github.com/getjobbox/jobbox-sdk

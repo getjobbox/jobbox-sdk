@@ -57,4 +57,4 @@ Includes search, category filters, pagination, client-side list/detail cache, an
 - No Python proxy mode in this example - Node SDK only (idiomatic Next Route Handlers).
 - Do not import `@getjobbox/sdk` in Client Components.
 
-Repo path: [`examples/next`](https://github.com/getjobbox/sdk/tree/main/examples/next)
+Repo path: [`examples/next`](https://github.com/getjobbox/jobbox-sdk/tree/main/examples/next)
