@@ -6,8 +6,8 @@
   "keywords": ["jobbox", "jobs", "sdk", "api"],
   "homepage": "https://getjobbox.com",
   "support": {
-    "source": "https://github.com/getjobbox/sdk/tree/main/php",
-    "issues": "https://github.com/getjobbox/sdk/issues"
+    "source": "https://github.com/getjobbox/jobbox-sdk/tree/main/php",
+    "issues": "https://github.com/getjobbox/jobbox-sdk/issues"
   },
   "authors": [
     {

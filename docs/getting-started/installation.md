@@ -41,13 +41,13 @@ pnpm add @getjobbox/sdk
 Install directly from the public SDK repository (subdirectory `node/`):
 
 ```bash
-npm install git+https://github.com/getjobbox/sdk.git#main:node
+npm install git+https://github.com/getjobbox/jobbox-sdk.git#main:node
 ```
 
 Pin to a release tag when you want a fixed version:
 
 ```bash
-npm install git+https://github.com/getjobbox/sdk.git#node-v0.1.0:node
+npm install git+https://github.com/getjobbox/jobbox-sdk.git#node-v0.1.0:node
 ```
 
 ### Option C - Local path (development)
@@ -79,15 +79,15 @@ Package: **`getjobbox`**
 ### Option A - GitHub Releases wheel (recommended)
 
 ```bash
-pip install "https://github.com/getjobbox/sdk/releases/download/python-v0.1.0/getjobbox-0.1.0-py3-none-any.whl"
+pip install "https://github.com/getjobbox/jobbox-sdk/releases/download/python-v0.1.0/getjobbox-0.1.0-py3-none-any.whl"
 ```
 
-When a newer release is published, bump the tag and wheel name in the URL (see [Releasing](https://github.com/getjobbox/sdk#releasing)).
+When a newer release is published, bump the tag and wheel name in the URL (see [Releasing](https://github.com/getjobbox/jobbox-sdk#releasing)).
 
 ### Option B - From a clone (editable)
 
 ```bash
-git clone https://github.com/getjobbox/sdk.git
+git clone https://github.com/getjobbox/jobbox-sdk.git
 cd sdk/python
 pip install -e .
 # with test deps:
@@ -123,7 +123,7 @@ In your app `composer.json`:
         "name": "getjobbox/sdk",
         "version": "0.1.0",
         "dist": {
-          "url": "https://github.com/getjobbox/sdk/releases/download/php-v0.1.0/getjobbox-sdk-php-0.1.0.zip",
+          "url": "https://github.com/getjobbox/jobbox-sdk/releases/download/php-v0.1.0/getjobbox-sdk-php-0.1.0.zip",
           "type": "zip"
         },
         "autoload": {
@@ -151,7 +151,7 @@ Bump `version` and the release download URL when upgrading.
 ### Option B - From a clone
 
 ```bash
-git clone https://github.com/getjobbox/sdk.git
+git clone https://github.com/getjobbox/jobbox-sdk.git
 cd sdk/php
 composer install
 ```
