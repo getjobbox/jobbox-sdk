@@ -12,7 +12,7 @@ theme:
   name: material
   custom_dir: overrides
   logo: assets/logo-light.webp
-  favicon: assets/favicon.webp
+  favicon: assets/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -43,6 +43,10 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/tie-motion.css
+
+extra_javascript:
+  - javascripts/logo.js
 
 plugins:
   - search
