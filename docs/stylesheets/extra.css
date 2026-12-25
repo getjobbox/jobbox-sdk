@@ -43,13 +43,11 @@
   padding: 0.2rem;
 }
 
-.md-header__button.md-logo img.jb-logo {
-  height: 1.55rem;
+.md-logo svg.jb-logo {
+  display: block;
+  height: 1.3rem;
   width: auto;
-}
-
-.md-header__button.md-logo img.jb-logo--dark {
-  display: none;
+  overflow: visible;
 }
 
 /* Dark theme header */
@@ -84,10 +82,18 @@
   color: #f0f0f0;
 }
 
-[data-md-color-scheme="slate"] .md-header__button.md-logo img.jb-logo--light {
-  display: none;
+/* Bulleted lists use the JobBox bullet, the same artwork as the website and the developer docs. */
+.md-typeset ul:not(.task-list) > li {
+  position: relative;
+  list-style: none;
 }
 
-[data-md-color-scheme="slate"] .md-header__button.md-logo img.jb-logo--dark {
-  display: inline-block;
+.md-typeset ul:not(.task-list) > li::before {
+  content: "";
+  position: absolute;
+  left: -1.4em;
+  top: 0;
+  width: 0.8rem;
+  height: 1lh;
+  background: url("../assets/bullet.svg") center / contain no-repeat;
 }
