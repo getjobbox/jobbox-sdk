@@ -1,0 +1,65 @@
+/* The JobBox tie: knot drops, blade unrolls, tail flicks out, sway, untie. Same keyframes as the app's index.html
+   (JobBox-Core/frontend), so change both together. */
+.jobbox-tie { color: #6d35ee; }
+[data-md-color-scheme="slate"] .jobbox-tie { color: #ae8cff; }
+
+/* The Christmas cap sits inside the knot, so it moves with it. The grey edge keeps the white fur visible on light pages. */
+.tie-cap { display: none; fill: #db2b2b; }
+html[data-xmas] .tie-cap { display: inline; }
+.tie-cap .cap-fold { fill: #a81a20; }
+.tie-cap .cap-light { fill: #f15a50; }
+.tie-cap .cap-fur { fill: #fff; stroke: #b9b2c9; stroke-width: 1.5; }
+[data-md-color-scheme="slate"] .tie-cap .cap-fur { stroke: none; }
+.tie-cap .cap-fur-shade { fill: #d9d4e4; }
+
+/* Logo: one round on three quick presses, from 80% to 80%, where the tie is at rest. */
+.jobbox-logo[data-playing] [data-part] { transform-origin: 0 0; animation: 2s linear -1.6s 1.8 both; }
+.jobbox-logo[data-playing] [data-part='knot'] { animation-name: tie-knot; }
+.jobbox-logo[data-playing] [data-part='blade'] { animation-name: tie-blade; }
+.jobbox-logo[data-playing] [data-part='sway'] { animation-name: tie-sway; }
+.jobbox-logo[data-playing] [data-part='tail'] { animation-name: tie-tail; opacity: 1; }
+
+@keyframes tie-knot {
+  0% { transform: translateY(-34px) scale(0.8, 1.15); opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  8% { transform: translateY(0px) scale(1, 1); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  11% { transform: translateY(2.5px) scale(1.14, 0.82); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  17% { transform: translateY(0px) scale(1, 1); opacity: 1; }
+  84% { transform: translateY(0px) scale(1, 1); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  91% { transform: translateY(3px) scale(1.12, 0.84); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  100% { transform: translateY(-34px) scale(0.8, 1.15); opacity: 0; }
+}
+@keyframes tie-blade {
+  0% { transform: scale(0.5, 0); }
+  9% { transform: scale(0.5, 0); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  23% { transform: scale(0.94, 1.1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30% { transform: scale(1.03, 0.96); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  37% { transform: scale(1, 1); }
+  80% { transform: scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  90% { transform: scale(0.5, 0); }
+  100% { transform: scale(0.5, 0); }
+}
+@keyframes tie-tail {
+  0% { transform: rotate(24deg) scale(0); }
+  23% { transform: rotate(24deg) scale(0); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  35% { transform: rotate(-20deg) scale(1.06); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  45% { transform: rotate(2.5deg) scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54% { transform: rotate(-3deg) scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  62% { transform: rotate(0deg) scale(1); }
+  74% { transform: rotate(0deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  80% { transform: rotate(24deg) scale(0); }
+  100% { transform: rotate(24deg) scale(0); }
+}
+@keyframes tie-sway {
+  0% { transform: rotate(0deg); }
+  27% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  37% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48% { transform: rotate(-5.5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  58% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67% { transform: rotate(-1.2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  74% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jobbox-logo[data-playing] [data-part] { animation: none; }
+}
