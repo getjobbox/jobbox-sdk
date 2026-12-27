@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24">
+  <!-- JobBox bullet: a small box in the flat 3D icon style. Three tones of the logo violet, the same on light and dark. -->
+  <path fill="#8a5df1" d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/>
+  <path fill="#6d35ee" d="M20 7.5v9L12 21v-9Z"/>
+  <path fill="#cbb8fb" d="M12 3 20 7.5 12 12 4 7.5Z"/>
+</svg>
