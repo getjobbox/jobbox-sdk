@@ -6,7 +6,7 @@ Official partner SDKs for the JobBox Integration/SDK API.
 
 **Canonical rules:** [STANDARD.md](./STANDARD.md) - all languages must follow it.
 
-**EA architecture pack (Pack 15):** [`_data-room/technical/ea/products/sdk/`](../_data-room/technical/ea/products/sdk/) - system context, PlantUML, DOCX.
+**EA architecture pack (Pack 15):** [`Data Room/Documents/08 Technical Reference/ea/products/sdk/`](../Data%20Room/Documents/08%20Technical%20Reference/ea/products/sdk/) - system context, PlantUML, DOCX.
 
 ### Preview docs locally
 
