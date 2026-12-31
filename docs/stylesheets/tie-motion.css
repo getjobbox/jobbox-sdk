@@ -1,23 +1,23 @@
 /* The JobBox tie: knot drops, blade unrolls, tail flicks out, sway, untie. Same keyframes as the app's index.html
    (JobBox-Core/frontend), so change both together. */
-.jobbox-tie { color: #6d35ee; }
-[data-md-color-scheme="slate"] .jobbox-tie { color: #ae8cff; }
+/* The logo: the tie in its own boxes, like the app's (JobBoxMark.vue), so each part can move and wear an occasion. */
+.jobbox-logo { position: relative; display: flex; flex-shrink: 0; align-items: flex-start; height: calc(100px * var(--tie-scale)); white-space: nowrap; }
+.jobbox-logo .logo-name { display: block; flex-shrink: 0; width: calc(322px * var(--tie-scale)); height: calc(100px * var(--tie-scale)); overflow: visible; fill: currentColor; }
+/* The occasion's text after the name, set on the name's own baseline. */
+.jobbox-logo .logo-note { font-size: calc(72px * var(--tie-scale)); line-height: calc(89px * var(--tie-scale)); letter-spacing: -0.02em; }
+.tie-mark { position: absolute; left: 0; top: 0; width: calc(50px * var(--tie-scale)); height: calc(100px * var(--tie-scale)); color: #6d35ee; }
+[data-md-color-scheme="slate"] .tie-mark { color: #ae8cff; }
+.tie-mark .tie-stage { position: absolute; left: 0; top: 0; width: 50px; height: 100px; transform: scale(var(--tie-scale)); transform-origin: 0 0; }
+.tie-mark [data-part] { position: absolute; left: 0; top: 0; width: 50px; height: 100px; overflow: visible; fill: currentColor; transform-origin: 25px 0; }
+.tie-mark [data-part='blade'] { transform-origin: 25px 29px; }
+.tie-mark [data-part='tail'] { transform-origin: 41.2px 31px; }
 
-/* The Christmas cap sits inside the knot, so it moves with it. The grey edge keeps the white fur visible on light pages. */
-.tie-cap { display: none; fill: #db2b2b; }
-html[data-xmas] .tie-cap { display: inline; }
-.tie-cap .cap-fold { fill: #a81a20; }
-.tie-cap .cap-light { fill: #f15a50; }
-.tie-cap .cap-fur { fill: #fff; stroke: #b9b2c9; stroke-width: 1.5; }
-[data-md-color-scheme="slate"] .tie-cap .cap-fur { stroke: none; }
-.tie-cap .cap-fur-shade { fill: #d9d4e4; }
-
-/* Logo: one round on three quick presses, from 80% to 80%, where the tie is at rest. */
-.jobbox-logo[data-playing] [data-part] { transform-origin: 0 0; animation: 2s linear -1.6s 1.8 both; }
-.jobbox-logo[data-playing] [data-part='knot'] { animation-name: tie-knot; }
-.jobbox-logo[data-playing] [data-part='blade'] { animation-name: tie-blade; }
-.jobbox-logo[data-playing] [data-part='sway'] { animation-name: tie-sway; }
-.jobbox-logo[data-playing] [data-part='tail'] { animation-name: tie-tail; opacity: 1; }
+/* One round on three quick presses, from 80% to 80%, where the tie is at rest. */
+.tie-mark[data-playing] [data-part] { animation-duration: 2s; animation-timing-function: linear; animation-delay: -1.6s; animation-iteration-count: 1.8; animation-fill-mode: both; }
+.tie-mark[data-playing] [data-part='knot'] { animation-name: tie-knot; }
+.tie-mark[data-playing] [data-part='blade'] { animation-name: tie-blade; }
+.tie-mark[data-playing] [data-part='sway'] { animation-name: tie-sway; }
+.tie-mark[data-playing] [data-part='tail'] { animation-name: tie-tail; opacity: 1; }
 
 @keyframes tie-knot {
   0% { transform: translateY(-34px) scale(0.8, 1.15); opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
@@ -61,5 +61,5 @@ html[data-xmas] .tie-cap { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jobbox-logo[data-playing] [data-part] { animation: none; }
+  .tie-mark[data-playing] [data-part] { animation: none; }
 }
