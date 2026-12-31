@@ -43,11 +43,19 @@
   padding: 0.2rem;
 }
 
-.md-logo svg.jb-logo {
-  display: block;
-  height: 1.3rem;
-  width: auto;
-  overflow: visible;
+/* 26px tall. The theme sizes every svg in its header button, so the logo's own parts are set back to size here. */
+.md-logo .jb-logo {
+  --tie-scale: 0.26;
+}
+
+.md-header__button.md-logo .jb-logo .logo-name {
+  width: calc(322px * var(--tie-scale));
+  height: calc(100px * var(--tie-scale));
+}
+
+.md-header__button.md-logo .jb-logo svg[data-part] {
+  width: 50px;
+  height: 100px;
 }
 
 /* Dark theme header */

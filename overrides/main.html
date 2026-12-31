@@ -3,4 +3,342 @@
 {% block extrahead %}
   {{ super() }}
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{ 'assets/favicon.svg' | url }}">
+  <!-- The logo dresses up for the calendar. The calendar and art are published once for every JobBox app. -->
+  {% raw %}
+  <!-- doodles:start (made by JobBox-Design-System/jobbox-doodles/build.ts; change it there, not here) -->
+  <style>
+    /* A drawing fills a box around its part of the logo and moves with it. The box is the drawing's canvas: 110 x 180, 55 left of the tie's middle. */
+    /* It is empty until runtime.js puts data-doodle on the page. Public pages only. */
+    .tie-doodle { display: block; }
+    .tie-doodle::before { content: ''; position: absolute; left: -30px; top: -40px; width: 110px; height: 180px; background-size: 100% 100%; background-repeat: no-repeat; }
+    .tie-loader .tie-doodle::before { left: -32px; }
+    [data-doodle] .tie-doodle[data-part='knot']::before { background-image: var(--doodle-knot-light); }
+    [data-doodle] .tie-doodle[data-part='blade']::before { background-image: var(--doodle-blade-light); }
+    :is(.dark, [data-md-color-scheme='slate']) [data-doodle] .tie-doodle[data-part='knot']::before, [data-doodle] :is(.dark, [data-md-color-scheme='slate']) .tie-doodle[data-part='knot']::before, [data-doodle]:is(.dark, [data-md-color-scheme='slate']) .tie-doodle[data-part='knot']::before { background-image: var(--doodle-knot-dark); }
+    :is(.dark, [data-md-color-scheme='slate']) [data-doodle] .tie-doodle[data-part='blade']::before, [data-doodle] :is(.dark, [data-md-color-scheme='slate']) .tie-doodle[data-part='blade']::before, [data-doodle]:is(.dark, [data-md-color-scheme='slate']) .tie-doodle[data-part='blade']::before { background-image: var(--doodle-blade-dark); }
+    /* Redrawn: our own knot and blade step aside. The hammer and the house keep their shape, and take only what sits on the knot. */
+    [data-doodle-redraws] :is(.tie-loader, .tie-mark[data-mark='tie']) svg:is([data-part='knot'], [data-part='blade']) { visibility: hidden; }
+    [data-doodle-redraws] svg[data-part='tail'] { color: var(--doodle-tail); }
+    [data-doodle-redraws] .tie-mark:not([data-mark='tie']) .tie-doodle, .tie-mark:not([data-mark='tie']) .tie-doodle[data-part='blade'] { display: none !important; }
+    /* Short text after the name, such as the new year. Takes no room when there is none. */
+    [data-doodle] .logo-note::after { content: var(--doodle-note, none); margin-left: .28em; font-weight: 300; animation: doodle-note .3s ease-out; }
+    @keyframes doodle-note { from { opacity: 0; } }
+    /* A footer always has our own logo. */
+    footer .tie-doodle { display: none !important; }
+    [data-doodle-redraws] footer .tie-mark svg { visibility: visible !important; color: inherit !important; }
+    footer .logo-note::after { content: none !important; }
+    /* What is being celebrated, under the logo the pointer is on. Looks like the app's tooltip. */
+    .doodle-tip { position: fixed; z-index: 2147483000; max-width: 250px; padding: 6px 12px; border: 1px solid rgb(0 0 0 / .08); border-radius: 4px; background: #fff; color: #1f1f1f; font: 400 12px/1.45 Geist, Inter, system-ui, sans-serif; pointer-events: none; animation: doodle-note .15s ease-out; }
+    /* The card it becomes after five seconds, where the pointer is. */
+    .doodle-card { position: fixed; z-index: 2147483000; width: 288px; max-width: calc(100vw - 16px); box-sizing: border-box; overflow: hidden; border: 1px solid rgb(0 0 0 / .08); border-radius: 8px; background: #fff; color: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / .1); font: 300 13px/1.5 Geist, Inter, system-ui, sans-serif; text-align: left; white-space: normal; animation: doodle-card .2s ease-out; }
+    .doodle-card img { display: block; width: 100%; height: 162px; margin: 0; border-radius: 0; object-fit: cover; }
+    .doodle-card-words { padding: 12px 16px 14px; }
+    .doodle-card p { margin: 0; color: #5f5f5f; font: inherit; }
+    .doodle-card strong { display: block; margin: 2px 0 4px; color: inherit; font-size: 16px; font-weight: 400; line-height: 1.35; }
+    .doodle-card a { display: block; margin-top: 10px; color: #767676; font-size: 11px; text-decoration: none; }
+    .doodle-card a:hover { text-decoration: underline; }
+    .doodle-card[data-dark] { border-color: rgb(255 255 255 / .1); background: #1c1c1c; color: #f0f0f0; }
+    .doodle-card[data-dark] p { color: #b0b0b0; }
+    .doodle-card[data-dark] a { color: #949494; }
+    @keyframes doodle-card { from { opacity: 0; transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .doodle-tip, .doodle-card { animation: none; } }
+    .doodle-tip[data-dark] { border-color: rgb(255 255 255 / .1); background: #1c1c1c; color: #f0f0f0; }
+  </style>
+  <script>
+    (function () {
+      // For public pages only. The main app keeps the ordinary logo, always.
+      // The doodle shows all day, except 15 minutes in every four hours, when our own logo is back.
+      // Three hovers or clicks end those 15 minutes early, and the doodle stays.
+      // The calendar and drawings are published once for every app, so a new occasion needs no release here.
+      // They are data and pictures only: nothing fetched is ever run.
+      var HOME = 'https://files.getjobbox.com/public-resources/doodles/';
+      var SAVED = 'jobbox-doodles';
+      var KEPT = 'jobbox-doodle-kept-until';
+      var root = document.documentElement;
+      var TIMES = 3;
+      var HOVER_GAP = 1500;
+      /** The same as the logo's own three quick clicks (JobBoxMark.vue, JobBoxLogo.vue). */
+      var CLICK_GAP = 500;
+      var CARD_AFTER = 5000;
+      var AN_HOUR = 3600000;
+      /** How long the logo's move takes to untie the tie. It is out of sight then, so the drawing changes unseen. */
+      var UNTIED = 400;
+      // Choose any doodle with ?doodle=<name>, or none with ?doodle=off.
+      var asked = (/[?&]doodle=([\w-]+)/.exec(location.search) || [])[1];
+      var calendar = null;
+      var checked = 0;
+      var busy = false;
+      var hovered = null;
+      /** Where the pointer last was: the card opens there. */
+      var pointer = null;
+      var celebrating = null;
+      /** The event the open tooltip or card is about. */
+      var about = '';
+      var tip = null;
+      var card = null;
+      var stories = null;
+      var waiting = 0;
+      var closing = 0;
+
+      /** The event for this day ("YYYY-MM-DD") and country. The list is sorted when published, so the first match wins. */
+      function pick(events, day, country) {
+        for (var i = 0; i < events.length; i++) {
+          var event = events[i];
+          if (event.countries && (' ' + event.countries + ' ').indexOf(' ' + country + ' ') < 0) continue;
+          for (var j = 0; j < event.on.length; j++) {
+            var from = event.on[j][0], to = event.on[j][1];
+            var now = from.length === 5 ? day.slice(5) : day;
+            if (from <= to ? now >= from && now <= to : now >= from || now <= to) return event;
+          }
+        }
+        return null;
+      }
+      /** Where they are: the device's clock says it. The country the app already saved is used only when the clock names no place. */
+      function countryNow(zones) {
+        var zone = '';
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        for (var code in zones) if ((' ' + zones[code] + ' ').indexOf(' ' + zone + ' ') >= 0) return code;
+        if (zone.indexOf('/') > 0 && zone.indexOf('Etc/') !== 0) return '';
+        try { return (localStorage.getItem('jobbox_user_country_code') || '').toUpperCase(); } catch (e) { return ''; }
+      }
+      function named(events, name) {
+        for (var i = 0; i < events.length; i++) if (events[i].doodle === name) return events[i];
+        return null;
+      }
+      /** Today as "15 January", or the event's own day when it was asked for by name. */
+      function dateOf(event, day) {
+        var parts = (asked ? event.on[0][0] : day).split('-');
+        return new Date(2028, parts[parts.length - 2] - 1, parts[parts.length - 1]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      }
+      function getCalendar() {
+        if (calendar && Date.now() - checked < AN_HOUR) return calendar;
+        checked = Date.now();
+        calendar = fetch(HOME + 'doodles.json', { credentials: 'omit' }).then(function (answer) { return answer.json(); });
+        calendar.then(function (data) { localStorage.setItem(SAVED, JSON.stringify(data)); }).catch(function () {});
+        calendar.catch(function () { calendar = null; });
+        return calendar;
+      }
+      /** Today's doodle once every drawing is here, or null on an ordinary day. */
+      function getDoodle(from) {
+        return (from || getCalendar()).then(function (data) {
+          if (data.version !== 1) return null;
+          var date = new Date();
+          var day = date.getFullYear() + '-' + ('0' + (date.getMonth() + 1)).slice(-2) + '-' + ('0' + date.getDate()).slice(-2);
+          var event = (asked && named(data.events, asked)) || pick(data.events, day, countryNow(data.zones));
+          if (!event || !/^[\w-]+$/.test(event.art)) return null;
+          var note = (event.note || '').replace('{year}', date.getFullYear() + (date.getMonth() > 5 ? 1 : 0));
+          var look = { '--doodle-tail': /^#\w{6}$/.test(event.tail) ? event.tail : 'currentColor' };
+          if (note && /^[\w !.-]{0,12}$/.test(note)) look['--doodle-note'] = '"' + note + '"';
+          return Promise.all(['knot-light', 'blade-light', 'knot-dark', 'blade-dark'].map(function (file) {
+            var address = HOME + event.art + '/' + file + '.svg';
+            look['--doodle-' + file] = 'url("' + address + '")';
+            return new Promise(function (done, failed) {
+              var image = new Image();
+              image.onload = done;
+              image.onerror = failed;
+              image.src = address;
+            });
+          })).then(function () { return { id: event.id, name: event.doodle, title: event.name, when: dateOf(event, day), redraws: event.redraws, look: look }; });
+        });
+      }
+      /** Plays the logo's own move once, or joins one that began just now, and makes the change while the tie is untied. */
+      function turn(mark, change, began, waited) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+        if ('playing' in mark.dataset) {
+          var left = UNTIED - (Date.now() - (began || 0));
+          if (left > 50) return setTimeout(change, left);
+          // A logo that got hidden never finishes its move, so stop waiting after one full move.
+          if (waited > 2500) {
+            delete mark.dataset.playing;
+            return change();
+          }
+          return setTimeout(function () { turn(mark, change, 0, (waited || 0) + 100); }, 100);
+        }
+        mark.dataset.playing = '';
+        setTimeout(change, UNTIED);
+      }
+      /** Dresses every logo on the page, or with null puts the ordinary one back. */
+      function wear(doodle) {
+        ['tail', 'note', 'knot-light', 'blade-light', 'knot-dark', 'blade-dark'].forEach(function (name) {
+          var value = doodle && doodle.look['--doodle-' + name];
+          if (value) root.style.setProperty('--doodle-' + name, value);
+          else root.style.removeProperty('--doodle-' + name);
+        });
+        if (doodle && doodle.redraws) root.dataset.doodleRedraws = '';
+        else delete root.dataset.doodleRedraws;
+        if (doodle) root.dataset.doodle = doodle.name;
+        else delete root.dataset.doodle;
+        celebrating = doodle;
+        showTip();
+      }
+      /** The logo at this point of the page, and the link around it, which counts as part of it. */
+      function logoAt(at) {
+        var area = at && at.closest && (at.closest('a, button') || at.closest('[role="img"], .tie-mark'));
+        var mark = area && (area.matches('.tie-mark') ? area : area.querySelector('.tie-mark'));
+        // A footer keeps our own logo.
+        return !mark || 'still' in mark.dataset || mark.closest('footer') ? null : { area: area, mark: mark };
+      }
+      function make(kind, className, text) {
+        var element = document.createElement(kind);
+        element.className = className;
+        if (text) element.textContent = text;
+        return element;
+      }
+      /** Puts a box on the page at this point, moved in where it would run off an edge. */
+      function place(box, left, top) {
+        box.toggleAttribute('data-dark', !!hovered.area.closest('.dark, [data-md-color-scheme="slate"]'));
+        box.style.left = Math.max(8, Math.min(left, window.innerWidth - box.offsetWidth - 8)) + 'px';
+        box.style.top = Math.max(8, Math.min(top, window.innerHeight - box.offsetHeight - 8)) + 'px';
+      }
+      function hideTip() {
+        clearTimeout(waiting);
+        if (tip) tip.remove();
+        if (card) card.remove();
+        tip = card = null;
+      }
+      /** Names what is being celebrated, under the logo the pointer is on, while that logo wears its doodle. After five seconds the name becomes a card. */
+      function showTip() {
+        var dressed = hovered && hovered.area.isConnected && 'doodle' in root.dataset;
+        if (!dressed || !celebrating || !celebrating.title) return hideTip();
+        // The quarter-hour look finds the same occasion: leave what is open alone.
+        if ((tip || card) && about === celebrating.id) return;
+        hideTip();
+        about = celebrating.id;
+        tip = make('div', 'doodle-tip', celebrating.title);
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+        var logo = hovered.mark.getBoundingClientRect();
+        place(tip, logo.left, logo.bottom + 10);
+        var today = celebrating;
+        var story = getStory(today.id);
+        waiting = setTimeout(function () {
+          story.then(function (found) { if (found && tip && about === today.id) openCard(today, found); });
+        }, CARD_AFTER);
+      }
+      /** The story and picture for the card, once the picture is here. Null when there is none, and then the name stays. */
+      function getStory(id) {
+        stories = stories || fetch(HOME + 'cards.json').then(function (answer) { return answer.json(); });
+        return stories.then(function (all) {
+          var story = all[id];
+          if (!story || !/^photos\/[\w-]+\.jpg$/.test(story.photo)) return null;
+          return new Promise(function (done) {
+            var image = new Image();
+            image.onload = function () { done(story); };
+            image.onerror = function () { done(null); };
+            image.src = HOME + story.photo;
+          });
+        }).catch(function () { stories = null; return null; });
+      }
+      function openCard(today, story) {
+        var box = make('div', 'doodle-card');
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', today.title);
+        var picture = make('img', '');
+        picture.src = HOME + story.photo;
+        picture.alt = story.alt || '';
+        var words = make('div', 'doodle-card-words');
+        words.append(make('p', '', (story.when || today.when) + ', ' + story.place), make('strong', '', today.title), make('p', '', story.story));
+        var credit = make('a', '', 'Photo: ' + story.by + ', ' + story.licence + ', cropped');
+        if (/^https:\/\/commons\.wikimedia\.org\//.test(story.source)) credit.href = story.source;
+        credit.target = '_blank';
+        credit.rel = 'noopener noreferrer';
+        words.append(credit);
+        box.append(picture, words);
+        document.body.appendChild(box);
+        hideTip();
+        card = box;
+        place(card, pointer.x + 12, pointer.y + 14);
+      }
+      function letGo() {
+        clearTimeout(closing);
+        closing = 0;
+        hovered = null;
+        showTip();
+      }
+      function follow(event) {
+        if (event.pointerType === 'touch') return;
+        if (event.type === 'pointerover') {
+          var logo = logoAt(event.target);
+          if (logo || (card && card.contains(event.target))) {
+            clearTimeout(closing);
+            closing = 0;
+            if (!logo || (hovered && logo.area === hovered.area)) return;
+            hovered = logo;
+            pointer = event;
+            return showTip();
+          }
+          // A moment to cross from the logo to the card.
+          if (card) return void (closing = closing || setTimeout(letGo, 300));
+        }
+        if (hovered && !(event.type === 'scroll' && card && card.contains(event.target))) letGo();
+      }
+      /** Our own logo is back from 3:00, 7:00, 11:00, 15:00, 19:00 and 23:00, for 15 minutes each, by the person's clock. */
+      function isOurTurn() {
+        var now = new Date();
+        try { if (now.getTime() < Number(sessionStorage.getItem(KEPT))) return false; } catch (e) {}
+        return !asked && now.getHours() % 4 === 3 && now.getMinutes() < 15;
+      }
+      function stand(from) {
+        if (isOurTurn()) return Promise.resolve(wear(null));
+        return getDoodle(from).then(function (found) { wear(isOurTurn() ? null : found); }).catch(function () {});
+      }
+      /** Looks again each quarter of an hour, when our own logo comes and goes. */
+      function everyQuarter() {
+        var quarter = AN_HOUR / 4;
+        setTimeout(function () { stand(); everyQuarter(); }, quarter - Date.now() % quarter + 1000);
+      }
+      function show(mark, doodle, began) {
+        turn(mark, function () {
+          // It stays, on the next pages of this visit too, until our own logo's next turn.
+          try { sessionStorage.setItem(KEPT, String(Date.now() + AN_HOUR / 4)); } catch (e) {}
+          busy = false;
+          wear(doodle);
+        }, began);
+      }
+      /** Counts hovers and clicks apart, each in a row on the same logo. The third one of either shows the doodle. */
+      function counter(gap) {
+        var last = null, count = 0, before = 0;
+        return function (event) {
+          var logo = busy || 'doodle' in root.dataset ? null : logoAt(event.target);
+          if (!logo || (event.type === 'pointerover' && logo.area.contains(event.relatedTarget))) return;
+          var area = logo.area, mark = logo.mark;
+          var now = Date.now();
+          count = area === last && now - before <= gap ? count + 1 : 1;
+          last = area;
+          before = now;
+          var doodle = getDoodle();
+          if (count < TIMES) return void doodle.catch(function () {});
+          count = 0;
+          busy = true;
+          // Three clicks also make the logo play its move by itself. If it starts now, the doodle joins that move.
+          var began = 'playing' in mark.dataset ? 0 : now;
+          doodle.then(function (found) {
+            if (found) show(mark, found, began);
+            else busy = false;
+          }).catch(function () { busy = false; });
+        };
+      }
+      if (asked !== 'off' && window.fetch) {
+        document.addEventListener('pointerover', counter(HOVER_GAP), true);
+        // On window, before a router can stop the click.
+        window.addEventListener('click', counter(CLICK_GAP), true);
+        document.addEventListener('pointerover', follow, true);
+        document.addEventListener('pointermove', function (event) { if (hovered && !card) pointer = event; }, { capture: true, passive: true });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && hovered) letGo(); });
+        // The pointer left the page, or the page moved under it.
+        root.addEventListener('pointerleave', follow);
+        document.addEventListener('scroll', follow, { capture: true, passive: true });
+        // A click can open a page without this logo.
+        window.addEventListener('click', function () { setTimeout(showTip, 500); }, true);
+        // The copy from last time shows at once; the published one replaces it when it arrives.
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem(SAVED)); } catch (e) {}
+        (saved ? stand(Promise.resolve(saved)) : Promise.resolve()).then(function () { return stand(); });
+        everyQuarter();
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) stand(); });
+      }
+    })();
+  </script>
+  <!-- doodles:end -->
+  {% endraw %}
 {% endblock %}
